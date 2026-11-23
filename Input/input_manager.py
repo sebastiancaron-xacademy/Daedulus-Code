@@ -10,7 +10,7 @@ from Input import input as controller
 # --------------------------------
 # CONFIGURATION
 # --------------------------------
-
+gripper_locked=False
 DEBUG = True  # True = show UI and print, False = run silently
 
 pygame.init()
@@ -170,54 +170,38 @@ def get_managed_inputs():
         hr = buttons[3]
 
         # Movement inputs
- # --------------------------------
-        # MOVEMENT INPUTS (ORIGINAL)
-        # --------------------------------
-
         t1 = -hf + hb + hl - hr
         t2 = -hf + hb - hl + hr
 
+        # Rotate movement vector
         old_t1 = t1
         old_t2 = t2
 
         t1 = old_t1 * math.cos(theta) - old_t2 * math.sin(theta)
         t2 = old_t1 * math.sin(theta) + old_t2 * math.cos(theta)
 
+        t3 = barrel_roll*axes[0] - hat[1]
+        t4 = barrel_roll*-axes[0] - hat[1]
+
+        t3 /= 2
+        t4 /= 2
+
         t5 = hf - hb + hl - hr
         t6 = hf - hb + hr - hl
-
-        # --------------------------------
-        # SPECIAL ROTATION MODE
-        # --------------------------------
-
-        if speed < 0.05:
-
-            # Rotate in place
-            turn = axes[0] * buttons[1]
-
-            t1 = turn
-            t2 = turn
-            t5 = -turn
-            t6 = -turn
-
+        gripper_action=0
+        if gripper_locked:
+             gripper_action=0
         else:
+            gripper_action=-1 #placeholder
+            if buttons[6]==
+        t1*=speed
+        t2*=speed
+        t3*=speed
+        t4*=speed
+        t5*=speed
+        t6*=speed
 
-            # Original driving behavior
-            t1 *= speed
-            t2 *= speed
-            t5 *= speed
-            t6 *= speed
-
-        # --------------------------------
-        # SIDE THRUSTERS
-        # --------------------------------
-
-        t3 = hat[1]
-        t4 = hat[1]
-
-        t3 *= speed
-        t4 *= speed
-
+        # Thruster outputs
         thrusts = [t1, t2, t5, t6]
 
         # UI
@@ -232,7 +216,7 @@ def get_managed_inputs():
                 round(theta, 2)
             )
 
-        return {"thruster_positions":[t1,t2,t3,t4,t5,t6],}
+        return {"thruster_positions":[t1,t2,t3,t4,t5,t6],"gripper_contraction":gripper_contraction}
 while True:
      get_managed_inputs()
      time.sleep(0.02)
