@@ -13,9 +13,7 @@ if pygame.joystick.get_count() == 0:
 joystick = pygame.joystick.Joystick(0)
 joystick.init()
 print(f"Connected to: {joystick.get_name()}")
-
-try:
-    while True:
+def read_input():
         # Process internal Pygame events (required to update joystick state)
         pygame.event.pump()
 
@@ -29,10 +27,4 @@ try:
         # 3. Read Hat Switch (Returns a tuple (x, y) where values are -1, 0, or 1)
         hat = joystick.get_hat(0)
 
-        print(f"Axes: {axes} | Buttons: {buttons} | Hat: {hat}")
-        time.sleep(0.1)
-
-except KeyboardInterrupt:
-    print("\nExiting...")
-finally:
-    pygame.quit()
+        return {"axes":axes,"buttons":buttons,"hat":hat}
