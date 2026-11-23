@@ -10,6 +10,7 @@ from Input import input as controller
 # --------------------------------
 # CONFIGURATION
 # --------------------------------
+global gripper_locked
 gripper_locked=False
 DEBUG = True  # True = show UI and print, False = run silently
 
@@ -148,7 +149,7 @@ def draw_robot(thrusts, t3, t4):
 # --------------------------------
 
 def get_managed_inputs():
-        
+        global gripper_locked
         inputs = controller.read_input()
 
         axes = inputs["axes"]
@@ -161,7 +162,6 @@ def get_managed_inputs():
         if buttons[1]==1:
             barrel_roll=1
             not_barrel_roll=0
-
         speed=(-axes[3]+1)/2
         theta = -axes[2] * math.pi / 2 * not_barrel_roll
         hf = -axes[1]
@@ -189,11 +189,17 @@ def get_managed_inputs():
         t5 = hf - hb + hl - hr
         t6 = hf - hb + hr - hl
         gripper_action=0
+        if buttons[6]==1:
+             gripper_locked=True
+        elif buttons[7]==1:
+             gripper_locked=False
         if gripper_locked:
              gripper_action=0
         else:
             gripper_action=-1 #placeholder
-            if buttons[6]==
+            if buttons[0]==1:
+                gripper_action=1
+            
         t1*=speed
         t2*=speed
         t3*=speed
@@ -213,10 +219,11 @@ def get_managed_inputs():
                 "Thrusters:",
                 [t1,t2,t3,t4,t5,t6],
                 "Rotation:",
-                round(theta, 2)
+                round(theta, 2),
+                "Gripper:",gripper_action
             )
 
-        return {"thruster_positions":[t1,t2,t3,t4,t5,t6],"gripper_contraction":gripper_contraction}
+        return {"thruster_positions":[t1,t2,t3,t4,t5,t6],"gripper_contraction":gripper_action}
 while True:
      get_managed_inputs()
      time.sleep(0.02)
