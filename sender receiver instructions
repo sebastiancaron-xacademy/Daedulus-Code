@@ -1,0 +1,49 @@
+1. Source ROS 2 in All 4 Terminals
+Navigate to the folder where you saved sender.py and receiver.py, then source your installation (adjust the path/distro name to match your setup):
+
+• Command Prompt (cmd.exe):.
+• bat.
+• call C:\dev\ros2_jazzy\local_setup.bat.
+• Use code with caution..
+• .
+• .
+• (Or call C:\pixi_ws\...\setup.bat / call C:\opt\ros\jazzy\x64\local_setup.bat depending on where you installed it.).
+• PowerShell:.
+• powershell.
+• & C:\dev\ros2_jazzy\local_setup.ps1.
+• Use code with caution..
+• .
+• .
+2. Run the 4 Commands
+Run one command per terminal:
+
+• Terminal 1 (Sender):.
+• bat.
+• python sender.py.
+• Use code with caution..
+• .
+• .
+• Terminal 2 (Receiver):.
+• bat.
+• python receiver.py.
+• Use code with caution..
+• .
+• .
+• Terminal 3 (Mock Position):.
+• bat.
+• ros2 topic pub -r 5 /position geometry_msgs/msg/PoseStamped “{header: {frame_id: ‘map’}, pose: {position: {x: 1.0, y: 2.0, z: 0.5}, orientation: {w: 1.0}}}”.
+• Use code with caution..
+• .
+• .
+• Terminal 4 (Mock Camera Image):.
+• bat.
+• ros2 topic pub -r 5 /camera/image_raw sensor_msgs/msg/Image “{header: {frame_id: ‘camera_link’}, height: 2, width: 2, encoding: ‘rgb8’, is_bigendian: 0, step: 6, data: [255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 0]}”.
+• Use code with caution..
+• .
+• .
+Windows CLI Tip
+If ros2 topic pub throws a YAML/quote parsing error in PowerShell (PowerShell handles single/double quotes differently than cmd.exe), use Command Prompt (cmd.exe) or escape the inner quotes in PowerShell with \":
+powershell
+
+ros2 topic pub -r 5 /position geometry_msgs/msg/PoseStamped "{header: {frame_id: \"map\"}, pose: {position: {x: 1.0, y: 2.0, z: 0.5}, orientation: {w: 1.0}}}"
+Use code with caution.
