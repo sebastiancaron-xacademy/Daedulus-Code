@@ -18,7 +18,7 @@ pygame.init()
 pygame.joystick.init()
 
 # --------------------------------
-# THRUSTER ARRAY
+# THRUSTER a
 # --------------------------------
 
 # (X position, Y position, angle)
@@ -224,6 +224,3 @@ def get_managed_inputs():
             )
 
         return {"thruster_positions":[t1,t2,t3,t4,t5,t6],"gripper_contraction":gripper_action}
-while True:
-     get_managed_inputs()
-     time.sleep(0.02)
